@@ -1,0 +1,69 @@
+public class StudentManagementSystem {
+
+    public static void main(String[] args) {
+
+        Truck truck = new Truck("TRK-101");
+        truck.accelerate();
+        System.out.println(truck.getCoordinates());
+
+        System.out.println();
+
+        DeliveryDrone drone = new DeliveryDrone("DRN-202");
+        drone.accelerate();
+        drone.performSelfCheck();
+        System.out.println(drone.getCoordinates());
+    }
+}
+
+interface GPS_Enabled {
+    String getCoordinates();
+}
+
+interface Autonomous {
+    void performSelfCheck();
+}
+
+abstract class Vehicle {
+    String vehicleId;
+
+    Vehicle(String vehicleId) {
+        this.vehicleId = vehicleId;
+    }
+
+    abstract void accelerate();
+}
+
+class Truck extends Vehicle implements GPS_Enabled {
+
+    Truck(String vehicleId) {
+        super(vehicleId);
+    }
+
+    void accelerate() {
+        System.out.println("Truck shifting gears...");
+    }
+
+    public String getCoordinates() {
+        return "Latitude: 19.0760 N, Longitude: 72.8777 E";
+    }
+}
+
+class DeliveryDrone extends Vehicle implements GPS_Enabled, Autonomous {
+
+    DeliveryDrone(String vehicleId) {
+        super(vehicleId);
+    }
+
+    void accelerate() {
+        System.out.println("Drone increasing rotor speed...");
+    }
+
+    public void performSelfCheck() {
+        System.out.println("Performing drone self-check...");
+    }
+
+    public String getCoordinates() {
+        return "Latitude: 18.5204 N, Longitude: 73.8567 E";
+    }
+}
+
