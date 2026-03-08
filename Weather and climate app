@@ -1,0 +1,120 @@
+import java.util.Scanner;
+
+class CityWeather {
+    String city;
+    double temperature;
+    double rainfall;
+    double humidity;
+
+    CityWeather(String city, double temperature, double rainfall, double humidity) {
+        this.city = city;
+        this.temperature = temperature;
+        this.rainfall = rainfall;
+        this.humidity = humidity;
+    }
+
+    void display() {
+        System.out.println("City: " + city);
+        System.out.println("Average Temperature: " + temperature + " °C");
+        System.out.println("Average Rainfall: " + rainfall + " mm");
+        System.out.println("Average Humidity: " + humidity + " %");
+    }
+}
+
+public class WeatherApp {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        CityWeather pune = new CityWeather("Pune", 27.5, 720, 60);
+        CityWeather mumbai = new CityWeather("Mumbai", 29.0, 2400, 75);
+        CityWeather delhi = new CityWeather("New Delhi", 25.0, 800, 55);
+        CityWeather hyderabad = new CityWeather("Hyderabad", 28.0, 790, 65);
+
+        CityWeather newCity = null;
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----- WEATHER APP -----");
+            System.out.println("1. View a city temperature");
+            System.out.println("2. Enter a new city with temperature");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("\nSelect City:");
+                    System.out.println("1. Pune");
+                    System.out.println("2. Mumbai");
+                    System.out.println("3. New Delhi");
+                    System.out.println("4. Hyderabad");
+                    if (newCity != null) {
+                        System.out.println("5. " + newCity.city);
+                    }
+
+                    int cityChoice = sc.nextInt();
+
+                    switch (cityChoice) {
+                        case 1:
+                            pune.display();
+                            break;
+                        case 2:
+                            mumbai.display();
+                            break;
+                        case 3:
+                            delhi.display();
+                            break;
+                        case 4:
+                            hyderabad.display();
+                            break;
+                        case 5:
+                            if (newCity != null)
+                                newCity.display();
+                            else
+                                System.out.println("Invalid option.");
+                            break;
+                        default:
+                            System.out.println("Invalid option.");
+                    }
+                    break;
+
+                case 2:
+                    sc.nextLine(); 
+
+                    System.out.print("Enter City Name: ");
+                    String cityName = sc.nextLine();
+
+                    System.out.print("Enter Average Temperature (°C): ");
+                    double temp = sc.nextDouble();
+
+                    System.out.print("Enter Average Rainfall (mm): ");
+                    double rain = sc.nextDouble();
+
+                    System.out.print("Enter Average Humidity (%): ");
+                    double hum = sc.nextDouble();
+
+                    newCity = new CityWeather(cityName, temp, rain, hum);
+
+                    System.out.println("City added successfully!");
+                    break;
+
+                case 3:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 3);
+
+        sc.close();
+    }
+}
+
+
